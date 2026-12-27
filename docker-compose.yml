@@ -1,0 +1,16 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    environment:
+      BOT_TOKEN: "${BOT_TOKEN}"
+      ADMIN_IDS: "${ADMIN_IDS:-}"
+      SHOP_NAME: "${SHOP_NAME:-Demo Shop}"
+      DATABASE_PATH: /data/shop.db
+    volumes:
+      - bot-data:/data
+    # For webhook mode instead of polling:
+    # command: ["python", "-m", "app.main", "webhook"]
+    # ports: ["8080:8080"]
+volumes:
+  bot-data:

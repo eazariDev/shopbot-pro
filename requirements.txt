@@ -1,0 +1,5 @@
+# Core bot: Python standard library only.
+# Optional, only for app.bot.build_ptb_app:
+# python-telegram-bot>=21
+# Dev/tests:
+# pytest>=8

@@ -1,0 +1,26 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install test deps (core is stdlib-only)
+        run: pip install pytest
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Smoke-test offline demo
+        run: python demo.py > /dev/null
+      - name: Smoke-test dashboard
+        run: |
+          SEED_DEMO=1 DATABASE_PATH=/tmp/ci.db DASHBOARD_PORT=8099 \
+            timeout 5 python -m app.main dashboard &
+          sleep 2
+          curl -sf http://localhost:8099/health
+          curl -sf http://localhost:8099/api/analytics | grep -q revenue

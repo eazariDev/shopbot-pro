@@ -1,0 +1,9 @@
+[project]
+name = "shopbot-pro"
+version = "2.0.0"
+description = "ShopBot Pro: Telegram storefront platform - multi-shop, discounts, broadcasts, analytics dashboard, USDT/manual payments, EN/FA"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
